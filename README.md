@@ -11,8 +11,8 @@
 
 - `/client` — Frontend застосунок
 - `/server` — Backend API
-- `/standards` — Архітектурна документація та угоди команди
-- `/docs` — Documentation
+- `/standards` — Угоди команди і стандарти ведення проекту
+- `/docs` — Documentation (architecture overview, ADRs, etc.)
 
 ## Local Development
 
@@ -21,6 +21,8 @@
 - root folder: `npm install`
 - work with frontend: `cd client`, then `npm install`; to run client side locally - `npm run dev`
 - work with bacakend: `cd server`, then `npm install`; to run server side locally - `npm run start:dev`
+
+Можна запустити одразу бекенд і фронтен однією командою: `npm run dev` із кореневої папки.
 
 ### Tests
 
