@@ -5,5 +5,7 @@ export default {
     () => 'npm run build',
     'npm run test',
   ],
-  '*.{json}': ['prettier --write'],
+  '*.json': [
+    'prettier --write',
+  ],
 };
