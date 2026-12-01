@@ -14,7 +14,11 @@ export async function buildE2EApp(): Promise<INestApplication> {
 
   app.useLogger(app.get(AppLogger));
   app.setGlobalPrefix(GLOBAL_PREFIX);
-  app.enableCors({ origin: 'http://localhost:5173' });
+
+  const corsOrigin = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((string) => string.trim())
+    : ['http://localhost:5173'];
+  app.enableCors({ origin: corsOrigin });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
