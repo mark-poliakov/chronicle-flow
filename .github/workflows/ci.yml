@@ -57,6 +57,8 @@ jobs:
 
       - name: E2E tests
         run: npm run test:e2e
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
       - name: Upload e2e artifacts
         if: failure()
