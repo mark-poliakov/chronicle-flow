@@ -5,7 +5,7 @@
 - `main` is the production branch. Direct pushes are blocked.
 - All changes go through a PR targeting `main`.
 
-## Required checks (branch protection on `main`)
+## CI (lint & test)
 
 - Workflow: `CI` (`.github/workflows/ci.yml`)
 - Merge is blocked until all of: lint, unit, integration, e2e pass.
@@ -32,6 +32,6 @@
     npm run lint
     npm run test:all
 
-## Database in CI
+## CD (build & push)
 
-- No real DB credentials exist in CI; nothing to leak.
+- Workflow: `CD` (`.github/workflows/cd.yml`).
