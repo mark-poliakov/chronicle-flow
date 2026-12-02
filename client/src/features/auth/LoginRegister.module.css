@@ -15,6 +15,11 @@
 .loginRegisterButton:focus-visible {
   text-decoration: underline;
 }
+.message {
+  height: 1rem;
+  text-align: center;
+  color: red;
+}
 
 .form {
   width: 100%;

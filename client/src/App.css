@@ -22,6 +22,7 @@
 .logo-text {
   text-shadow: var(--text-shadow);
   font-size: calc(var(--header-height) - 2 * var(--header-padding));
+  text-align: center;
 }
 
 /* Content Wrapper */
@@ -29,7 +30,9 @@
   display: flex;
   flex-flow: row nowrap;
   flex: 1;
-  height: calc(100vh - var(--header-height) - var(--container-margin) - 4 * var(--container-padding));
+  height: calc(
+    100vh - var(--header-height) - var(--container-margin) - 4 * var(--container-padding)
+  );
 }
 
 /* Left Aside */
@@ -89,7 +92,7 @@
   width: var(--addEntryButton-width);
   margin-bottom: var(--container-margin);
   margin-right: var(--container-margin);
-  
+
   font-size: 5rem;
 }
 
