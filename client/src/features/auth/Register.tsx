@@ -42,10 +42,10 @@ function Register({ handleLogin }: RegisterProps) {
       <p className={styles.message}>{message}</p>
       <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.fieldWrapper}>
-          <label htmlFor="email">Email:</label>
+          <label htmlFor='email'>Email:</label>
           <input
-            type="email"
-            id="email"
+            type='email'
+            id='email'
             value={email}
             onChange={(event) => {
               setEmail(event.target.value);
@@ -53,10 +53,10 @@ function Register({ handleLogin }: RegisterProps) {
           ></input>
         </div>
         <div className={styles.fieldWrapper}>
-          <label htmlFor="password">Password:</label>
+          <label htmlFor='password'>Password:</label>
           <input
-            type="password"
-            id="password"
+            type='password'
+            id='password'
             value={password}
             onChange={(event) => {
               setPassword(event.target.value);
@@ -64,17 +64,17 @@ function Register({ handleLogin }: RegisterProps) {
           ></input>
         </div>
         <div className={styles.fieldWrapper}>
-          <label htmlFor="repeatPassword">Repeat Password:</label>
+          <label htmlFor='repeatPassword'>Repeat Password:</label>
           <input
-            type="password"
-            id="repeatPassword"
+            type='password'
+            id='repeatPassword'
             value={passwordRepeated}
             onChange={(event) => {
               setPasswordRepeated(event.target.value);
             }}
           ></input>
         </div>
-        <input className={styles.submitButton} type="submit" value="Register"></input>
+        <input className={styles.submitButton} type='submit' value='Register'></input>
       </form>
       <p>
         Already have an account?{' '}
