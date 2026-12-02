@@ -1,12 +1,11 @@
-name: CD
+name: CD - backend
 
 on:
   push:
     branches: [main]
     paths:
       - 'server/**'
-      - 'client/**'
-      - '.github/workflows/cd.yml'
+      - '.github/workflows/cd-backend.yml'
   workflow_dispatch:
 
 permissions:
@@ -14,8 +13,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository }}/backend
-  FRONTEND_IMAGE_NAME: ghcr.io/${{ github.repository }}/frontend
+  IMAGE_NAME_BACKEND: ghcr.io/${{ github.repository }}/backend
 
 jobs:
   build-and-push-backend:
@@ -41,7 +39,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.IMAGE_NAME }}
+          images: ${{ env.IMAGE_NAME_BACKEND }}
           tags: |
             type=sha,format=long
             type=raw,value=latest
@@ -61,37 +59,3 @@ jobs:
 
       - name: Trigger Render deploy (backend)
         run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}"
-
-  build-and-push-frontend:
-    name: Build & push frontend image
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.FRONTEND_IMAGE_NAME }}
-          tags: |
-            type=sha,format=long
-            type=raw,value=latest
-
-      - uses: docker/build-push-action@v6
-        with:
-          context: ./client
-          file: ./client/Dockerfile
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          build-args: |
-            VITE_API_URL=${{ vars.VITE_API_URL }}
-          cache-from: type=gha,scope=frontend
-          cache-to: type=gha,mode=max,scope=frontend
-
-      - name: Trigger Render deploy (frontend)
-        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_FRONTEND }}"

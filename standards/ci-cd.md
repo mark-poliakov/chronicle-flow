@@ -34,4 +34,6 @@
 
 ## CD (build & push)
 
-- Workflow: `CD` (`.github/workflows/cd.yml`).
+- Workflow for backend: `CD - backend` (`.github/workflows/cd-backend.yml`).
+- Workflow for frontend: `CD - frontend` (`.github/workflows/cd-frontend.yml`).
+- **_Important!_** Once shared folder is introduced, both CD files should be modified accordingly!
